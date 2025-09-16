@@ -14,6 +14,5 @@ type sampleResponse struct {
 func (app *application) home(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(200)
-	r.ParseForm()
 	json.NewEncoder(w).Encode(sampleResponse{Status: "ok", Message: "Great Success !"})
 }
